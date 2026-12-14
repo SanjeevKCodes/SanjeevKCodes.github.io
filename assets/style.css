@@ -1,0 +1,276 @@
+/* =========================================
+   1. THEME VARIABLES
+   Light only.
+   ========================================= */
+:root {
+    color-scheme: light;
+    --bg: #fafafa;
+    --card: #fff;
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    --text: #333;
+    --heading: #222;
+    --h2: #222;
+    --muted: #555;
+    --subtle: #888;
+    --phone: #888;
+    --rule: #eee;
+    --rule-pub: #e6e6e6;
+    --timeline-line: #f0f0f0;
+    --dot-bg: #fff;
+    --dot-border: #444;
+    --hover-bg: #fff;
+    --hover-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    --link: #0056b3;
+    --link-hover: #003d82;
+    --link-hover-bg: rgba(0, 86, 179, 0.05);
+    --social: #555;
+    --social-hover: #0056b3;
+    --avatar-border: #fff;
+    --accent: #b04a3c;
+    --status-bg: #fbeeec;
+    --status-pub: #1d6a8a;
+    --status-pub-bg: #e8f3f8;
+    --btn-text: #777;
+    --btn-border: #ccc;
+    --quote-bg: #fcfcfc;
+    --quote-border: #eee;
+    --toggle: #666;
+    --toggle-hover: #222;
+    --toggle-hover-bg: rgba(0, 0, 0, 0.06);
+}
+
+/* =========================================
+   2. CORE STYLES & ANIMATIONS
+   ========================================= */
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Lora', Georgia, 'Times New Roman', serif;
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 14px;
+    margin: 0;
+    background-color: var(--bg);
+    transition: background-color 0.3s, color 0.3s;
+    animation: fadeInPage 0.6s ease-out;
+}
+
+@keyframes fadeInPage {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.main-wrapper {
+    position: relative;
+    max-width: 800px;
+    margin: 60px auto;
+    background: var(--card);
+    padding: 50px;
+    box-shadow: var(--card-shadow);
+    border-radius: 8px;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+/* =========================================
+   3. HEADER & PROFILE
+   ========================================= */
+header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.avatar {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border: 3px solid var(--avatar-border);
+}
+
+.header-content h1 {
+    font-size: 30px;
+    font-weight: 600;
+    margin: 0 0 5px 0;
+    letter-spacing: 0;
+    color: var(--heading);
+}
+
+.header-content .phone { margin: 5px 0 0; font-size: 12px; color: var(--phone); }
+
+.social-links { margin-top: 15px; display: flex; gap: 6px; }
+
+.social-links a {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--social);
+    border-bottom: none;
+}
+.social-links a:hover { color: var(--social-hover); border-bottom: none; }
+
+/* =========================================
+   4. LINKS
+   ========================================= */
+a {
+    color: var(--link);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: all 0.2s;
+}
+
+a:hover {
+    color: var(--link-hover);
+    border-bottom-color: var(--link-hover);
+    background-color: var(--link-hover-bg);
+}
+
+a:focus-visible {
+    outline: 2px solid #8ab4f8;
+    outline-offset: 2px;
+}
+
+/* =========================================
+   5. SECTIONS (always open)
+   ========================================= */
+section { margin-bottom: 32px; }
+
+h2 {
+    font-size: 24px;
+    letter-spacing: 0;
+    color: var(--h2);
+    margin: 0 0 18px 0;
+    font-weight: 400;
+    padding: 4px 10px 6px;
+}
+
+.section-content { padding: 0 10px 8px 10px; }
+
+.interests { font-size: 13px; list-style-type: square; padding-left: 20px; }
+
+/* =========================================
+   6. TIMELINE & LISTS
+   ========================================= */
+.timeline {
+    border-left: 2px solid var(--timeline-line);
+    padding-left: 20px;
+    margin-left: 5px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 18px;
+    padding: 15px;
+    border-radius: 8px;
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.timeline-item:hover {
+    background-color: var(--hover-bg);
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -26px;
+    top: 20px;
+    width: 10px;
+    height: 10px;
+    background: var(--dot-bg);
+    border: 2px solid var(--dot-border);
+    border-radius: 50%;
+}
+
+.t-title { font-weight: 700; margin: 0; font-size: 15px; color: var(--heading); }
+.t-role  { font-weight: 600; font-size: 14px; margin: 2px 0; color: var(--muted); }
+.t-date  { font-size: 12px; color: var(--subtle); float: right; font-weight: 600; text-transform: uppercase; }
+.t-desc  { margin-top: 8px; color: var(--muted); font-size: 13px; }
+.t-desc ul { margin: 5px 0; padding-left: 18px; }
+.t-desc li { margin-bottom: 4px; }
+
+/* =========================================
+   7. NEWS, PUBLICATIONS & QUOTES
+   ========================================= */
+.news-item { display: flex; margin-bottom: 15px; font-size: 13px; }
+.news-date { min-width: 90px; font-weight: 600; color: var(--accent); font-size: 13px; }
+
+.pub-year { font-weight: 400; font-size: 20px; color: var(--heading); padding-bottom: 10px; border-bottom: 1px solid var(--rule-pub); margin-bottom: 16px; }
+.pub-year-2 { margin-top: 34px; }
+.pub-item { margin-bottom: 20px; }
+.pub-item p { margin: 2px 0; }
+.pub-title { font-weight: 600; font-size: 14px; color: var(--heading); }
+.pub-authors { color: var(--muted); font-size: 13px; }
+.pub-venue { color: var(--muted); font-size: 13px; font-style: italic; margin-bottom: 8px !important; }
+.pub-links { margin-top: 10px !important; }
+
+a.pub-btn {
+    display: inline-block;
+    border: 1px solid var(--btn-border);
+    border-radius: 4px;
+    padding: 1px 14px;
+    font-size: 11px;
+    color: var(--btn-text);
+    margin-right: 6px;
+    line-height: 1.6;
+}
+a.pub-btn:hover { color: var(--link); border-color: var(--link); background: transparent; }
+
+/* Publication status pills and topic tags */
+.pub-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 6px 0 0 !important; }
+.status { font-size: 11px; font-weight: 600; color: var(--accent); background: var(--status-bg); border-radius: 20px; padding: 1px 10px; }
+.status-pub { color: var(--status-pub); background: var(--status-pub-bg); }
+.tags { font-size: 12px; color: var(--subtle); }
+
+.quote-block {
+    margin: 25px 0 0;
+    padding: 15px;
+    background-color: var(--quote-bg);
+    border-left: 3px solid var(--quote-border);
+    border-radius: 4px;
+}
+.quote-text   { font-style: italic; color: var(--muted); margin-bottom: 5px; display: block; }
+.quote-author { font-size: 12px; font-weight: 700; text-align: right; color: var(--heading); display: block; }
+
+/* =========================================
+   9. MOBILE, MOTION & PRINT
+   ========================================= */
+@media (max-width: 600px) {
+    .main-wrapper { margin: 0; padding: 20px; border-radius: 0; box-shadow: none; }
+    header { flex-direction: column; text-align: center; gap: 15px; }
+    .social-links { justify-content: center; }
+    .t-date { float: none; display: block; margin-bottom: 4px; }
+    .news-item { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+}
+
+@media print {
+    body { background: #fff; animation: none; }
+    .main-wrapper { margin: 0; padding: 0; box-shadow: none; }
+    section, .timeline-item, .pub-item { break-inside: avoid; }
+}
+
+/* ---- Menu under the name ---- */
+[hidden] { display: none !important; }
+.icon { width: 1em; height: 1em; vertical-align: -0.125em; }
+.social-links .icon-graduation-cap { width: 1.25em; }
+
+.menu { display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 16px 10px; margin-bottom: 30px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.menu a { color: var(--heading); font-size: 14px; font-weight: 500; }
+.menu a:hover { background: transparent; color: var(--link); }
+.menu a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); }
+@media (max-width: 600px) {
+    .menu { justify-content: space-between; gap: 8px; }
+}
+.closing { border-top: 1px solid var(--rule); padding-top: 14px; margin-bottom: 0; }
+
+/* Keeps short pages tall enough for the menu to lift to the top of the screen */
+.page-body { min-height: calc(100vh - 90px); }
+
+.timeline-item:last-child { margin-bottom: 0; }

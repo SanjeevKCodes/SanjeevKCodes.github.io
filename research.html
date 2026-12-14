@@ -1,0 +1,22 @@
+---
+layout: default
+title: Publications
+nav: research
+---
+<section>
+  <h2>Publications</h2>
+  <div class="section-content">
+    {% for g in site.data.publications %}
+    <div class="pub-year{% unless forloop.first %} pub-year-2{% endunless %}">{{ g.group }}</div>
+    {% for p in g.papers %}
+    <div class="pub-item">
+      <p class="pub-title">{{ p.title }}</p>
+      <p class="pub-authors"><strong>Sanjeev Khatiwada</strong></p>
+      {% if p.venue %}<p class="pub-venue">{{ p.venue }}</p>{% endif %}
+      <p class="pub-meta"><span class="status{% if p.status == "To appear" %} status-pub{% endif %}">{{ p.status }}</span><span class="tags">{{ p.tags }}</span></p>
+      {% if p.links %}<p class="pub-links">{% for l in p.links %}<a class="pub-btn" href="{{ l.url }}" rel="noopener">{{ l.name }}</a>{% endfor %}</p>{% endif %}
+    </div>
+    {% endfor %}
+    {% endfor %}
+  </div>
+</section>
