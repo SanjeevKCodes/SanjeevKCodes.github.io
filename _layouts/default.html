@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.title | escape }} | {{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <meta property="og:title" content="{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.title | escape }}{% endif %}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:image" content="{{ site.url }}/assets/Sanjeevimg.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<main class="main-wrapper">
+  <header>
+    <img src="/assets/Sanjeevimg.jpg" alt="Sanjeev Khatiwada" class="avatar" width="130" height="130">
+    <div class="header-content">
+      <h1>Sanjeev Khatiwada</h1>
+      <div class="social-links">
+        <a href="mailto:skhatiwada558@gmail.com" aria-label="Email">{% include icons/envelope.svg %}</a>
+        <a href="https://github.com/SanjeevKCodes" rel="me noopener" aria-label="GitHub">{% include icons/github.svg %}</a>
+        <a href="https://scholar.google.com/citations?user=mhuiG4YAAAAJ&amp;hl=en" rel="me noopener" aria-label="Google Scholar">{% include icons/graduation-cap.svg %}</a>
+        <a href="https://www.researchgate.net/profile/Sanjeev-Khatiwada-2?ev=hdr_xprf" rel="me noopener" aria-label="ResearchGate">{% include icons/researchgate.svg %}</a>
+        <a href="https://www.linkedin.com/in/sanjeev-khatiwada/" rel="me noopener" aria-label="LinkedIn">{% include icons/linkedin.svg %}</a>
+      </div>
+      <p class="phone">+977 9861495560</p>
+    </div>
+  </header>
+
+  <nav class="menu" aria-label="Main">
+    <a href="/index.html"{% if page.nav == "about" %} aria-current="page"{% endif %}>About Me</a>
+    <a href="/research.html"{% if page.nav == "research" %} aria-current="page"{% endif %}>Publications</a>
+    <a href="/misc.html"{% if page.nav == "misc" %} aria-current="page"{% endif %}>Misc</a>
+  </nav>
+
+<div class="page-body">
+{{ content }}
+</div>
+</main>
+<script src="/assets/site.js"></script>
+</body>
+</html>
